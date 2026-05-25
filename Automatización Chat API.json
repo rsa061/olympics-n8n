@@ -1,0 +1,120 @@
+{
+  "name": "Automatización Chat API",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        656,
+        304
+      ],
+      "id": "eb610c22-8653-40f0-8ba6-2f595dd4210f",
+      "name": "When Chat Message Received",
+      "webhookId": "8c42c618-da76-48a7-86bf-082f580f5c4e"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [
+        896,
+        304
+      ],
+      "id": "ebc08db0-74c5-4105-a684-b17de30076d7",
+      "name": "Agente AI Olympus"
+    },
+    {
+      "parameters": {
+        "name": "Formateador_de_Informes",
+        "description": "Utiliza esta herramienta siempre que el usuario te pregunte por la probabilidad de medallas de un país y un deporte específicos. Requiere como entrada el texto exacto del usuario.",
+        "workflowId": {
+          "__rl": true,
+          "value": "UaiHQC8RYCGbXfzd",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/UaiHQC8RYCGbXfzd",
+          "cachedResultName": "Consultar API WorkFlow"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        1056,
+        544
+      ],
+      "id": "690e931f-4992-4a1b-8727-d3108adeb9c1",
+      "name": "Formateador de Informes"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        768,
+        512
+      ],
+      "id": "acfb74d9-d743-4e6e-8fc7-e8b7f1b99a31",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "GKCH67Tsg2r9dGkB",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When Chat Message Received": {
+      "main": [
+        [
+          {
+            "node": "Agente AI Olympus",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agente AI Olympus",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Formateador de Informes": {
+      "ai_tool": [
+        [
+          {
+            "node": "Agente AI Olympus",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "64a68a29-c8f1-4f40-9cb8-e8be0d7dc29d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "4469cace0a0d7f2f5b3475c6ab1c3f43e46222f09df2df0fa0fa648102af6ee1"
+  },
+  "id": "ddpFtBW1yCuGEIyf",
+  "tags": []
+}

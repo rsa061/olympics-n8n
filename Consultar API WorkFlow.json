@@ -1,0 +1,63 @@
+{
+  "name": "Consultar API WorkFlow",
+  "nodes": [
+    {
+      "parameters": {
+        "inputSource": "jsonExample",
+        "jsonExample": "{\n  \"query\": \"a string\"\n}"
+      },
+      "id": "c055762a-8fe7-4141-a639-df2372f30060",
+      "typeVersion": 1.1,
+      "name": "When Executed by Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "position": [
+        272,
+        352
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://olympics-backend-vsyj.onrender.com/predict",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"id_pais\": \"{{ $json.query.split(' ')[0].toUpperCase() }}\",\n  \"disciplina\": \"{{ $json.query.split(' ')[1].toUpperCase() }}\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        544,
+        352
+      ],
+      "id": "daef14e7-560c-47bf-b884-d5ea6adb58dc",
+      "name": "Consultar API Render"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Consultar API Render",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "0f127a49-5dac-4367-95c5-2ce449329432",
+  "meta": {
+    "instanceId": "4469cace0a0d7f2f5b3475c6ab1c3f43e46222f09df2df0fa0fa648102af6ee1"
+  },
+  "id": "UaiHQC8RYCGbXfzd",
+  "tags": []
+}
